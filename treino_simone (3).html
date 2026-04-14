@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treino da Simone</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FDF6F0;
+    --bg-card: #FFFFFF;
+    --text: #2D2A26;
+    --text-muted: #8A8580;
+    --accent: #E86F5C;
+    --accent-soft: #FDEAE6;
+    --green: #6BAF7A;
+    --green-soft: #E8F5EB;
+    --purple: #9B7EC8;
+    --purple-soft: #F0EAF8;
+    --blue: #5B9ECF;
+    --blue-soft: #E6F0F8;
+    --border: #EDE8E3;
+    --shadow: 0 2px 16px rgba(45,42,38,0.06);
+    --shadow-hover: 0 8px 32px rgba(45,42,38,0.12);
+    --radius: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    padding: 48px 24px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60%;
+    left: -20%;
+    width: 140%;
+    height: 200%;
+    background: radial-gradient(ellipse at 50% 0%, var(--accent-soft) 0%, transparent 60%);
+    z-index: 0;
+  }
+
+  .header-content { position: relative; z-index: 1; }
+
+  .header-emoji { font-size: 48px; margin-bottom: 12px; display: block; }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 300;
+    max-width: 400px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  /* NAV TABS */
+  .nav {
+    display: flex;
+    gap: 8px;
+    padding: 0 16px 24px;
+    overflow-x: auto;
+    justify-content: center;
+    flex-wrap: wrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav::-webkit-scrollbar { display: none; }
+
+  .nav-btn {
+    padding: 10px 20px;
+    border-radius: 50px;
+    border: 1.5px solid var(--border);
+    background: var(--bg-card);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nav-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .nav-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+    box-shadow: 0 4px 16px rgba(232,111,92,0.3);
+  }
+
+  .nav-btn .nav-icon { margin-right: 6px; }
+
+  /* CONTENT */
+  .content {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 16px 100px;
+  }
+
+  /* DAY SECTION */
+  .day-section { display: none; }
+  .day-section.active { display: block; animation: fadeUp 0.4s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+
+  .day-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .day-icon.d1 { background: var(--accent-soft); }
+  .day-icon.d2 { background: var(--blue-soft); }
+  .day-icon.d3 { background: var(--green-soft); }
+  .day-icon.light { background: var(--purple-soft); }
+  .day-icon.rules { background: #FFF3E0; }
+
+  .day-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+
+  .day-header small {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+
+  .day-subtitle {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+    padding-left: 62px;
+  }
+
+  /* EXERCISE CARD */
+  .exercise-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+  }
+
+  .exercise-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .card-number {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  .d1 .card-number { background: var(--accent-soft); color: var(--accent); }
+  .d2 .card-number { background: var(--blue-soft); color: var(--blue); }
+  .d3 .card-number { background: var(--green-soft); color: var(--green); }
+
+  .card-info { flex: 1; min-width: 0; }
+
+  .card-info h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .card-meta span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .card-toggle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .card-toggle:hover { background: var(--accent-soft); color: var(--accent); }
+  .card-toggle.open { transform: rotate(180deg); }
+
+  .card-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .card-body.open { max-height: 600px; }
+
+  .card-body-inner { padding: 0 18px 18px; }
+
+  .video-thumb {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #111;
+    margin-bottom: 12px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .video-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+
+  .video-thumb:hover img,
+  .video-thumb:active img {
+    transform: scale(1.05);
+    filter: brightness(0.8);
+  }
+
+  .play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .play-circle {
+    width: 60px;
+    height: 60px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+  }
+
+  .video-thumb:hover .play-circle {
+    transform: scale(1.12);
+  }
+
+  .play-circle svg {
+    width: 24px;
+    height: 24px;
+    margin-left: 3px;
+  }
+
+  .play-label {
+    background: rgba(0,0,0,0.7);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+  }
+
+  .card-obs {
+    background: #FAFAF8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+    border-left: 3px solid var(--border);
+  }
+
+  .card-obs strong { color: var(--text); font-weight: 500; }
+
+  /* LIGHT DAY & RULES */
+  .info-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 24px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+
+  .info-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+
+  .info-card p, .info-card li {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .info-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .info-card ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .info-card ul li:last-child { border-bottom: none; }
+
+  .info-card ul li .li-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+  .rule-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.72rem;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+  }
+
+  .footer span { color: var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width: 480px) {
+    .header h1 { font-size: 1.8rem; }
+    .nav { justify-content: flex-start; padding: 0 12px 20px; }
+    .nav-btn { padding: 8px 16px; font-size: 0.8rem; }
+    .content { padding: 0 12px 80px; }
+    .day-subtitle { padding-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-content">
+    <span class="header-emoji">💪</span>
+    <h1>Treino da Simone</h1>
+    <p>Plano semanal personalizado · 3x força + 2x atividade leve</p>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="showDay('d1')"><span class="nav-icon">🔥</span>Dia 1</button>
+  <button class="nav-btn" onclick="showDay('d2')"><span class="nav-icon">💎</span>Dia 2</button>
+  <button class="nav-btn" onclick="showDay('d3')"><span class="nav-icon">🌿</span>Dia 3</button>
+  <button class="nav-btn" onclick="showDay('light')"><span class="nav-icon">🚶‍♀️</span>Leve</button>
+  <button class="nav-btn" onclick="showDay('rules')"><span class="nav-icon">⚠️</span>Regras</button>
+</nav>
+
+<div class="content">
+
+  <!-- DIA 1 -->
+  <div class="day-section active" id="d1">
+    <div class="day-header">
+      <div class="day-icon d1">🦵</div>
+      <div>
+        <h2>Dia 1 — Pernas, Glúteos e Core</h2>
+        <small>~45 min + 15 min alongamento</small>
+      </div>
+    </div>
+    <p class="day-subtitle">Corpo inteiro com foco em membros inferiores e abdômen</p>
+
+    <div class="exercise-card d1">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-number">1</div>
+        <div class="card-info">
+          <h3>Agachamento com Cadeira</h3>
+          <div class="card-meta">
+            <span>📊 3 x 12-15</span>
+            <span>⏱ 60s descanso</span>
+          </div>
+        </div>
+        <button class="card-toggle">▼</button>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <a href="https://www.youtube.com/watch?v=0bAZ6zUA7Qo" target="_blank" rel="noopener" class="video-thumb">
+            <img src="https://img.youtube.com/vi/0bAZ6zUA7Qo/hqdefault.jpg" alt="Assistir vídeo" loading="lazy">
+            <div class="play-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24" fill="var(--accent)"><polygon points="8,5 19,12 8,19"/></svg>
+              </div>
+              <span class="play-label">Assistir no YouTube</span>
+            </div>
+          </a>
+          <div class="card-obs"><strong>Dica:</strong> Apoie-se na cadeira para se sentar e levantar, mantendo costas eretas.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card d1">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-number">2</div>
+        <div class="card-info">
+          <h3>Ponte Glútea</h3>
+          <div class="card-meta">
+            <span>📊 3 x 15-20</span>
+            <span>⏱ 45s descanso</span>
+          </div>
+        </div>
+        <button class="card-toggle">▼</button>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <a href="https://www.youtube.com/watch?v=1satDE63Bwc" target="_blank" rel="noopener" class="video-thumb">
+            <img src="https://img.youtube.com/vi/1satDE63Bwc/hqdefault.jpg" alt="Assistir vídeo" loading="lazy">
+            <div class="play-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24" fill="var(--accent)"><polygon points="8,5 19,12 8,19"/></svg>
+              </div>
+              <span class="play-label">Assistir no YouTube</span>
+            </div>
+          </a>
+          <div class="card-obs"><strong>Dica:</strong> Deitada de costas, levantar o quadril, apertar glúteos no topo.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card d1">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-number">3</div>
+        <div class="card-info">
+          <h3>Elevação de Panturrilha na Parede</h3>
+          <div class="card-meta">
+            <span>📊 3 x 20</span>
+            <span>⏱ 30s descanso</span>
+          </div>
+        </div>
+        <button class="card-toggle">▼</button>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <a href="https://www.youtube.com/watch?v=MWadCZ_j-XQ" target="_blank" rel="noopener" class="video-thumb">
+            <img src="https://img.youtube.com/vi/MWadCZ_j-XQ/hqdefault.jpg" alt="Assistir vídeo" loading="lazy">
+            <div class="play-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24" fill="var(--accent)"><polygon points="8,5 19,12 8,19"/></svg>
+              </div>
+              <span class="play-label">Assistir no YouTube</span>
+            </div>
+          </a>
+          <div class="card-obs"><strong>Dica:</strong> Em pé, apoiada em parede, levantar calcanhares.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card d1">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-number">4</div>
+        <div class="card-info">
+          <h3>Prancha (Plank)</h3>
+          <div class="card-meta">
+            <span>📊 3 x 20-30s</span>
+            <span>⏱ 45s descanso</span>
+          </div>
+        </div>
+        <button class="card-toggle">▼</button>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <a href="https://www.youtube.com/watch?v=uxPlAbWFUDs" target="_blank" rel="noopener" class="video-thumb">
+            <img src="https://img.youtube.com/vi/uxPlAbWFUDs/hqdefault.jpg" alt="Assistir vídeo" loading="lazy">
+            <div class="play-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24" fill="var(--accent)"><polygon points="8,5 19,12 8,19"/></svg>
+              </div>
+              <span class="play-label">Assistir no YouTube</span>
+            </div>
+          </a>
+          <div class="card-obs"><strong>Dica:</strong> Apoiar nos cotovelos e joelhos, manter corpo reto.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card d1">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-number">5</div>
+        <div class="card-info">
+          <h3>Elevação de Pernas Deitada</h3>
+          <div class="card-meta">
+            <span>📊 3 x 10-12</span>
+            <span>⏱ 45s descanso</span>
+          </div>
+        </div>
+        <button class="card-toggle">▼</button>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <a href="https://www.youtube.com/watch?v=In0EzoOAILw" target="_blank" rel="noopener" class="video-thumb">
+            <img src="https://img.youtube.com/vi/In0EzoOAILw/hqdefault.jpg" alt="Assistir vídeo" loading="lazy">
+            <div class="play-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24" fill="var(--accent)"><polygon points="8,5 19,12 8,19"/></svg>
+              </div>
+              <span class="play-label">Assistir no YouTube</span>
+            </div>
+          </a>
+          <div class="card-obs"><strong>Dica:</strong> Deitada de costas, levantar pernas sem arquear a lombar.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 2 -->
+  <div class="day-section" id="d2">
+    <div class="day-header">
+      <div class="day-icon d2">💪</div>
+      <div>
+        <h2>Dia 2 — Costas, Peito e Braços</h2>
+        <small>~45 min + 15 min alongamento · Seguro para ombros</small>
+      </div>
+    </div>
+    <p class="day-subtitle">Membros superiores com exercícios adaptados para o manguito rotador</p>
+
+    <div class="exercise-card d2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-number">1</div>
+        <div class="card-info">
+          <h3>Remada com Garrafa ou Halter Leve</h3>
+          <div class="card-meta">
+            <span>📊 3 x 12</span>
+            <span>⏱ 60s descanso</span>
+          </div>
+        </div>
+        <button class="card-toggle">▼</button>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <a href="https://www.youtube.com/watch?v=FbrtD0kySa0" target="_blank" rel="noopener" class="video-thumb">
+            <img src="https://img.youtube.com/vi/FbrtD0kySa0/hqdefault.jpg" alt="Assistir vídeo" loading="lazy">
+            <div class="play-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24" fill="var(--accent)"><polygon points="8,5 19,12 8,19"/></svg>
+              </div>
+              <span class="play-label">Assistir no YouTube</span>
+            </div>
+          </a>
+          <div class="card-obs"><strong>Dica:</strong> Inclinada para frente, costas retas, puxar peso em direção ao abdômen.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card d2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-number">2</div>
+        <div class="card-info">
+          <h3>Flexão de Braço na Parede</h3>
+          <div class="card-meta">
+            <span>📊 3 x 10-12</span>
+            <span>⏱ 45s descanso</span>
+          </div>
+        </div>
+        <button class="card-toggle">▼</button>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <a href="https://www.youtube.com/watch?v=sgy0w9_s2jE" target="_blank" rel="noopener" class="video-thumb">
+            <img src="https://img.youtube.com/vi/sgy0w9_s2jE/hqdefault.jpg" alt="Assistir vídeo" loading="lazy">
+            <div class="play-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24" fill="var(--accent)"><polygon points="8,5 19,12 8,19"/></svg>
+              </div>
+              <span class="play-label">Assistir no YouTube</span>
+            </div>
+          </a>
+          <div class="card-obs"><strong>Dica:</strong> Mãos na parede, corpo inclinado, descer e subir sem forçar ombros.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card d2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-number">3</div>
+        <div class="card-info">
+          <h3>Rosca Direta com Halter Leve</h3>
+          <div class="card-meta">
+            <span>📊 3 x 12</span>
+            <span>⏱ 45s descanso</span>
+          </div>
+        </div>
+        <button class="card-toggle">▼</button>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <a href="https://www.youtube.com/watch?v=7MIKOhmpRl4" target="_blank" rel="noopener" class="video-thumb">
+            <img src="https://img.youtube.com/vi/7MIKOhmpRl4/hqdefault.jpg" alt="Assistir vídeo" loading="lazy">
+            <div class="play-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24" fill="var(--accent)"><polygon points="8,5 19,12 8,19"/></svg>
+              </div>
+              <span class="play-label">Assistir no YouTube</span>
+            </div>
+          </a>
+          <div class="card-obs"><strong>Dica:</strong> Levantar peso dobrando o cotovelo, mantendo braço colado ao corpo.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card d2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-number">4</div>
+        <div class="card-info">
+          <h3>Tríceps Testa com Halter ou Garrafa</h3>
+          <div class="card-meta">
+            <span>📊 3 x 12</span>
+            <span>⏱ 45s descanso</span>
+          </div>
+        </div>
+        <button class="card-toggle">▼</button>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <a href="https://www.youtube.com/watch?v=yvwhnmzV2Bs" target="_blank" rel="noopener" class="video-thumb">
+            <img src="https://img.youtube.com/vi/yvwhnmzV2Bs/hqdefault.jpg" alt="Assistir vídeo" loading="lazy">
+            <div class="play-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24" fill="var(--accent)"><polygon points="8,5 19,12 8,19"/></svg>
+              </div>
+              <span class="play-label">Assistir no YouTube</span>
+            </div>
+          </a>
+          <div class="card-obs"><strong>Dica:</strong> Sentada, levantar peso acima da cabeça, dobrar cotovelo para trás.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card d2">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-number">5</div>
+        <div class="card-info">
+          <h3>Rotação Externa com Faixa Elástica</h3>
+          <div class="card-meta">
+            <span>📊 3 x 10-12</span>
+            <span>⏱ 45s descanso</span>
+          </div>
+        </div>
+        <button class="card-toggle">▼</button>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <div style="display:flex;align-items:center;justify-content:center;height:120px;background:var(--blue-soft);border-radius:12px;margin-bottom:12px;">
+            <span style="color:var(--blue);font-size:0.9rem;text-align:center;padding:16px;">🎯 Exercício específico para manguito rotador<br><small style="color:var(--text-muted);">Sem vídeo — siga as instruções abaixo</small></span>
+          </div>
+          <div class="card-obs" style="margin-top:12px;"><strong>Dica:</strong> Cotovelo colado ao corpo, girar o antebraço para fora, sem elevar o ombro.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 3 -->
+  <div class="day-section" id="d3">
+    <div class="day-header">
+      <div class="day-icon d3">🌿</div>
+      <div>
+        <h2>Dia 3 — Corpo Inteiro (Variante)</h2>
+        <small>~45 min + 15 min alongamento</small>
+      </div>
+    </div>
+    <p class="day-subtitle">Variação para trabalhar o corpo todo com exercícios diferentes</p>
+
+    <div class="exercise-card d3">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-number">1</div>
+        <div class="card-info">
+          <h3>Avanço (Passada) com Apoio</h3>
+          <div class="card-meta">
+            <span>📊 3 x 10 por lado</span>
+            <span>⏱ 60s descanso</span>
+          </div>
+        </div>
+        <button class="card-toggle">▼</button>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <a href="https://www.youtube.com/watch?v=VmaFtTfsLRQ" target="_blank" rel="noopener" class="video-thumb">
+            <img src="https://img.youtube.com/vi/VmaFtTfsLRQ/hqdefault.jpg" alt="Assistir vídeo" loading="lazy">
+            <div class="play-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24" fill="var(--accent)"><polygon points="8,5 19,12 8,19"/></svg>
+              </div>
+              <span class="play-label">Assistir no YouTube</span>
+            </div>
+          </a>
+          <div class="card-obs"><strong>Dica:</strong> Dar um passo à frente, flexionar joelhos, manter equilíbrio.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card d3">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-number">2</div>
+        <div class="card-info">
+          <h3>Super Homem</h3>
+          <div class="card-meta">
+            <span>📊 3 x 12</span>
+            <span>⏱ 45s descanso</span>
+          </div>
+        </div>
+        <button class="card-toggle">▼</button>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <a href="https://www.youtube.com/watch?v=OYb28LRoZUE" target="_blank" rel="noopener" class="video-thumb">
+            <img src="https://img.youtube.com/vi/OYb28LRoZUE/hqdefault.jpg" alt="Assistir vídeo" loading="lazy">
+            <div class="play-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24" fill="var(--accent)"><polygon points="8,5 19,12 8,19"/></svg>
+              </div>
+              <span class="play-label">Assistir no YouTube</span>
+            </div>
+          </a>
+          <div class="card-obs"><strong>Dica:</strong> Deitada de barriga para baixo, levantar braços e pernas suavemente.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card d3">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-number">3</div>
+        <div class="card-info">
+          <h3>Abdominal Tradicional</h3>
+          <div class="card-meta">
+            <span>📊 3 x 15</span>
+            <span>⏱ 30s descanso</span>
+          </div>
+        </div>
+        <button class="card-toggle">▼</button>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <a href="https://www.youtube.com/watch?v=qgDb92uhDSs" target="_blank" rel="noopener" class="video-thumb">
+            <img src="https://img.youtube.com/vi/qgDb92uhDSs/hqdefault.jpg" alt="Assistir vídeo" loading="lazy">
+            <div class="play-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24" fill="var(--accent)"><polygon points="8,5 19,12 8,19"/></svg>
+              </div>
+              <span class="play-label">Assistir no YouTube</span>
+            </div>
+          </a>
+          <div class="card-obs"><strong>Dica:</strong> Deitada de costas, levantar tronco sem puxar o pescoço.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card d3">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-number">4</div>
+        <div class="card-info">
+          <h3>Elevação Lateral de Braços (MUITO LEVE)</h3>
+          <div class="card-meta">
+            <span>📊 3 x 10-12</span>
+            <span>⏱ 45s descanso</span>
+          </div>
+        </div>
+        <button class="card-toggle">▼</button>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <a href="https://www.youtube.com/watch?v=2hGbQt_CXd8" target="_blank" rel="noopener" class="video-thumb">
+            <img src="https://img.youtube.com/vi/2hGbQt_CXd8/hqdefault.jpg" alt="Assistir vídeo" loading="lazy">
+            <div class="play-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24" fill="var(--accent)"><polygon points="8,5 19,12 8,19"/></svg>
+              </div>
+              <span class="play-label">Assistir no YouTube</span>
+            </div>
+          </a>
+          <div class="card-obs"><strong>⚠️ Atenção:</strong> Com halteres muito leves ou sem peso, elevar braços até altura do peito (não acima!).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exercise-card d3">
+      <div class="card-header" onclick="toggleCard(this)">
+        <div class="card-number">5</div>
+        <div class="card-info">
+          <h3>Alongamento de Psoas</h3>
+          <div class="card-meta">
+            <span>📊 3 x 20s por lado</span>
+            <span>🧘 Alongamento</span>
+          </div>
+        </div>
+        <button class="card-toggle">▼</button>
+      </div>
+      <div class="card-body">
+        <div class="card-body-inner">
+          <a href="https://www.youtube.com/watch?v=YBlwT10hNA0" target="_blank" rel="noopener" class="video-thumb">
+            <img src="https://img.youtube.com/vi/YBlwT10hNA0/hqdefault.jpg" alt="Assistir vídeo" loading="lazy">
+            <div class="play-overlay">
+              <div class="play-circle">
+                <svg viewBox="0 0 24 24" fill="var(--accent)"><polygon points="8,5 19,12 8,19"/></svg>
+              </div>
+              <span class="play-label">Assistir no YouTube</span>
+            </div>
+          </a>
+          <div class="card-obs"><strong>Dica:</strong> Apoiar um joelho no chão, outro pé à frente, empurrar quadril para frente.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIAS LEVES -->
+  <div class="day-section" id="light">
+    <div class="day-header">
+      <div class="day-icon light">🚶‍♀️</div>
+      <div>
+        <h2>Dias de Atividade Leve</h2>
+        <small>2 vezes por semana</small>
+      </div>
+    </div>
+    <p class="day-subtitle">Recuperação ativa nos dias sem treino de força</p>
+
+    <div class="info-card">
+      <h3>Escolha uma atividade</h3>
+      <ul>
+        <li><span class="li-icon">🚶‍♀️</span><span>Caminhada rápida de <strong>30-40 minutos</strong></span></li>
+        <li><span class="li-icon">🚴‍♀️</span><span>Bicicleta ergométrica suave</span></li>
+        <li><span class="li-icon">💃</span><span>Dança em casa com música que você goste!</span></li>
+      </ul>
+    </div>
+
+    <div class="info-card">
+      <h3>📅 Exemplo de Semana</h3>
+      <ul>
+        <li><span class="li-icon">📍</span><span><strong>Segunda:</strong> Dia 1 — Pernas, Glúteos e Core</span></li>
+        <li><span class="li-icon">🌸</span><span><strong>Terça:</strong> Atividade leve (caminhada/dança)</span></li>
+        <li><span class="li-icon">📍</span><span><strong>Quarta:</strong> Dia 2 — Costas, Peito e Braços</span></li>
+        <li><span class="li-icon">🌸</span><span><strong>Quinta:</strong> Atividade leve</span></li>
+        <li><span class="li-icon">📍</span><span><strong>Sexta:</strong> Dia 3 — Corpo Inteiro (Variante)</span></li>
+        <li><span class="li-icon">😴</span><span><strong>Sábado e Domingo:</strong> Descanso</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- REGRAS -->
+  <div class="day-section" id="rules">
+    <div class="day-header">
+      <div class="day-icon rules">⚠️</div>
+      <div>
+        <h2>Regras Importantes</h2>
+        <small>Leia antes de cada treino</small>
+      </div>
+    </div>
+    <p class="day-subtitle">Orientações de segurança e eficácia para o treino</p>
+
+    <div class="info-card">
+      <ul>
+        <li>
+          <span class="rule-number">1</span>
+          <span><strong>Intensidade baixa a moderada:</strong> O objetivo é preservar músculo, não cansar muito! Termine o treino sentindo que "fez algo", mas sem dor ou cansaço excessivo.</span>
+        </li>
+        <li>
+          <span class="rule-number">2</span>
+          <span><strong>Cuidado com os ombros:</strong> NUNCA levante os braços acima da cabeça nem faça movimentos bruscos. Todos os exercícios são adaptados para não sobrecarregar o manguito rotador.</span>
+        </li>
+        <li>
+          <span class="rule-number">3</span>
+          <span><strong>Respiração:</strong> Inspire ao relaxar, expire ao fazer força.</span>
+        </li>
+        <li>
+          <span class="rule-number">4</span>
+          <span><strong>Alimentação:</strong> Como você usa tirzepatida, é MUITO importante comer bastante proteína (frango, ovo, peixe, queijo, iogurte) para não perder massa muscular. 🥩🥚</span>
+        </li>
+        <li>
+          <span class="rule-number">5</span>
+          <span><strong>Consistência:</strong> Melhor fazer pouco e regularmente do que muito e parar! 😊</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  Feito com <span>♥</span> pra Simone
+</div>
+
+<script>
+function showDay(id) {
+  document.querySelectorAll('.day-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  // Close all open cards when switching tabs
+  document.querySelectorAll('.card-body.open').forEach(b => {
+    b.classList.remove('open');
+    b.previousElementSibling.querySelector('.card-toggle').classList.remove('open');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleCard(header) {
+  const body = header.nextElementSibling;
+  const toggle = header.querySelector('.card-toggle');
+  const isOpen = body.classList.contains('open');
+
+  // Close other cards in same section
+  const section = header.closest('.day-section');
+  section.querySelectorAll('.card-body.open').forEach(b => {
+    b.classList.remove('open');
+    b.previousElementSibling.querySelector('.card-toggle').classList.remove('open');
+  });
+
+  if (!isOpen) {
+    body.classList.add('open');
+    toggle.classList.add('open');
+  }
+}
+</script>
+
+</body>
+</html>
